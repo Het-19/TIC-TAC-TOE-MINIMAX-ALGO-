@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tic-Tac-Toe · 5×5 Matrix AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+
+  <header>
+    <div class="eyebrow">DAA Visualizer Suite</div>
+    <h1>Tic-Tac-Toe</h1>
+    <p class="subtitle">5×5 Matrix · Rule-Based AI · Interactive</p>
+  </header>
+
+  <div class="controls-row">
+    <div class="player-badge player-human">
+      <span class="badge-symbol">X</span>
+      <span class="badge-label">You</span>
+    </div>
+    <div class="player-badge player-ai">
+      <span class="badge-symbol">O</span>
+      <span class="badge-label">AI</span>
+    </div>
+    <div class="algo-badge">
+      <span class="algo-dot"></span>
+      <span>5×5 Matrix · Smart AI</span>
+    </div>
+    <button class="btn btn-primary" id="newGameBtn" type="button">↺ New Game</button>
+  </div>
+
+  <div class="main-grid">
+
+    <div class="board-wrapper">
+      <div class="board-outer">
+        <div id="board" class="ttt-board" role="grid" aria-label="Tic-tac-toe board"></div>
+      </div>
+      <div class="progress-bar-wrap board-progress">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+      <div class="status-bar" id="status">Your turn — place an X</div>
+    </div>
+
+    <aside class="side-panel">
+
+      <div class="panel-card">
+        <div class="panel-title">Game Status</div>
+        <div class="status-display" id="gameStatusDisplay">
+          <span class="status-indicator" id="statusIndicator"></span>
+          <span class="status-text" id="statusText">Playing</span>
+        </div>
+        <div class="turn-chip" id="turnChip">
+          <span class="turn-label">Turn</span>
+          <span class="turn-value turn-x" id="turnValue">X</span>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">Statistics</div>
+        <div class="stats-grid">
+          <div class="stat-item">
+            <div class="stat-label">Moves</div>
+            <div class="stat-value" id="statMoves">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Empty</div>
+            <div class="stat-value green" id="statEmpty">9</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Result</div>
+            <div class="stat-value amber" id="statResult">—</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Algorithm</div>
+            <div class="stat-value" id="statAlgo">5×5 Matrix</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">How It Works</div>
+        <div class="info-list">
+          <div class="info-item">
+            <span class="info-num">1</span>
+            <span>You play as <strong>X</strong> on any empty cell.</span>
+          </div>
+          <div class="info-item">
+            <span class="info-num">2</span>
+            <span>AI uses a <strong>5×5 matrix</strong> to track rows, columns, and diagonals.</span>
+          </div>
+          <div class="info-item">
+            <span class="info-num">3</span>
+            <span>AI wins if possible, blocks you, then takes center or first open cell.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-title">Legend</div>
+        <div class="legend">
+          <div class="legend-item">
+            <div class="legend-swatch swatch-x"></div>
+            Human (X)
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch swatch-o"></div>
+            AI (O) — Matrix Logic
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch swatch-win"></div>
+            Last AI move
+          </div>
+          <div class="legend-item">
+            <div class="legend-swatch swatch-hover"></div>
+            Available cell
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+
+</div>
+
+<div id="resultToast" role="status" aria-live="polite">
+  <div class="toast-icon" id="toastIcon">◎</div>
+  <div class="toast-body">
+    <div class="toast-title" id="toastTitle">Game Over</div>
+    <div class="toast-sub" id="toastSub">Press New Game to play again</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
